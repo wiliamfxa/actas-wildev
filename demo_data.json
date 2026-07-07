@@ -1,0 +1,130 @@
+{
+  "objetivo": "Presentar a los equipos de logística (MM) la introducción a la estrategia de migración de datos, incluyendo la estructura del documento de estrategia y los siguientes pasos dentro de la etapa de Explorer.",
+  "lugar": "Teams",
+  "fecha_hora_duracion": "30/06/26, 4:00 p.m. - 1h 0m",
+  "elaborado_por": "Eduardo Miguel Linares Miranda",
+  "participantes": [
+    {
+      "nombre": "Eduardo Miguel Linares Miranda",
+      "rol": "Consultor - Frente de Migración de Datos",
+      "organizacion": "NTT DATA"
+    },
+    {
+      "nombre": "Mara Manzanares Muñoz",
+      "rol": "Equipo de Logística (MM)",
+      "organizacion": "Cliente"
+    },
+    {
+      "nombre": "Jorge Culantres Santos",
+      "rol": "Equipo de Logística (MM)",
+      "organizacion": "Cliente"
+    },
+    {
+      "nombre": "Ana Teran Montes De Oca",
+      "rol": "Equipo de Logística (MM)",
+      "organizacion": "Cliente"
+    },
+    {
+      "nombre": "Diego Purizaca Torres",
+      "rol": "Equipo de Logística (MM)",
+      "organizacion": "Cliente"
+    },
+    {
+      "nombre": "Alexandra Hidalgo Villanueva",
+      "rol": "Equipo de Logística (MM)",
+      "organizacion": "Cliente"
+    },
+    {
+      "nombre": "Katherine Monje Ferreyra",
+      "rol": "Equipo de Logística (MM)",
+      "organizacion": "Cliente"
+    },
+    {
+      "nombre": "Maria Guidino Rojas",
+      "rol": "Equipo de Logística (MM)",
+      "organizacion": "Cliente"
+    },
+    {
+      "nombre": "Olenka Campana Ramirez",
+      "rol": "Equipo de Logística (MM)",
+      "organizacion": "Cliente"
+    }
+  ],
+  "agenda": [
+    {
+      "numero": "1",
+      "tema": "Contexto y cronograma de la etapa de Explorer"
+    },
+    {
+      "numero": "2",
+      "tema": "Estructura del documento de estrategia de migración de datos"
+    },
+    {
+      "numero": "3",
+      "tema": "Revisión de un ejemplo de estrategia de un proyecto anterior"
+    },
+    {
+      "numero": "4",
+      "tema": "Próximos pasos y entregables de la siguiente sesión"
+    }
+  ],
+  "temas_tratados": [
+    {
+      "numero": "1",
+      "descripcion": "El documento de estrategia de migración se entrega a más tardar el 21 de agosto, como cierre de la etapa de Explorer, e integra a todos los frentes y módulos en un único entregable.",
+      "responsable": "Eduardo Miguel Linares Miranda"
+    },
+    {
+      "numero": "2",
+      "descripcion": "Se presentó la estructura del documento en 6 capítulos: objetivos, alcance, organización del proyecto, calendario de migración, requerimientos funcionales/técnicos y mecanismos de control.",
+      "responsable": "Eduardo Miguel Linares Miranda"
+    },
+    {
+      "numero": "3",
+      "descripcion": "El módulo MM (logística), junto con comercial, finanzas y controlling, migra bajo la modalidad Brownfield.",
+      "responsable": "Eduardo Miguel Linares Miranda"
+    },
+    {
+      "numero": "4",
+      "descripcion": "Se aclaró que la identificación de objetos de migración se trabaja sobre el Excel de identificación compartido por NTT, y que este debe estar cerrado al finalizar la etapa de Explorer.",
+      "responsable": "Eduardo Miguel Linares Miranda / Mara Manzanares Muñoz"
+    },
+    {
+      "numero": "5",
+      "descripcion": "Se revisó un documento de estrategia de un proyecto previo como referencia para completar el de Genca.",
+      "responsable": "Eduardo Miguel Linares Miranda"
+    }
+  ],
+  "problemas_riesgos_acciones": [
+    {
+      "tipo": "Riesgo",
+      "descripcion": "Los contratos tienen dependencia documentaria con solicitudes de pedido (SolPe); es necesario evaluar si estos objetos deben considerarse en la migración masiva o tratarse como carga operativa.",
+      "responsable": "Mara Manzanares Muñoz / Eduardo Miguel Linares Miranda",
+      "fecha_compromiso": ""
+    },
+    {
+      "tipo": "Acción",
+      "descripcion": "Actualizar el Excel de identificación de objetos de migración incluyendo el análisis de solicitudes de pedido.",
+      "responsable": "Equipo de Logística (MM)",
+      "fecha_compromiso": ""
+    },
+    {
+      "tipo": "Acción",
+      "descripcion": "Agendar sesión con consultoría y equipos líderes de usuario para definir la estrategia de tratamiento de solicitudes de pedido y su impacto en inventario.",
+      "responsable": "Eduardo Miguel Linares Miranda",
+      "fecha_compromiso": ""
+    },
+    {
+      "tipo": "Acción",
+      "descripcion": "Verificar acceso a la encuesta de la sesión de Explorer (enlace compartido por Angie).",
+      "responsable": "Equipo de Logística (MM)",
+      "fecha_compromiso": ""
+    },
+    {
+      "tipo": "Problema",
+      "descripcion": "Algunos participantes reportaron no tener acceso a uno de los enlaces de encuesta compartidos.",
+      "responsable": "Equipo de Logística (MM)",
+      "fecha_compromiso": ""
+    }
+  ]
+}

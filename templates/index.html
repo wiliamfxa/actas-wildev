@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Actas — HENKA</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-glow: rgba(79, 70, 229, 0.4);
+      --secondary: #06b6d4;
+      --secondary-glow: rgba(6, 182, 212, 0.4);
+      --dark-bg: #0b0f19;
+      --card-bg: rgba(17, 24, 39, 0.7);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(5, 7, 12, 0.97), rgba(5, 7, 12, 0.97)),
+      url("{{ url_for('static', filename='Multimedia.jfif') }}");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 3D Animated Background Spheres - Hidden for cleaner photo background */
+    .bg-spheres {
+      display: none;
+    }
+
+    .sphere {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .sphere-1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--primary) 0%, rgba(0, 0, 0, 0) 70%);
+      top: -10%;
+      left: -10%;
+      animation-delay: 0s;
+    }
+
+    .sphere-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--secondary) 0%, rgba(0, 0, 0, 0) 70%);
+      bottom: -15%;
+      right: -10%;
+      animation-delay: -5s;
+    }
+
+    .sphere-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #ec4899 0%, rgba(0, 0, 0, 0) 70%);
+      top: 50%;
+      left: 70%;
+      animation-delay: -10s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-40px) scale(1.1) rotate(180deg);
+      }
+    }
+
+    /* Dashboard Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      padding: 20px;
+    }
+
+    .glass-card {
+      background: transparent;
+      border: none;
+      padding: 20px 0; /* Sin márgenes laterales visuales */
+      box-shadow: none;
+    }
+
+    /* Header Styles */
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      box-shadow: 0 10px 25px var(--primary-glow);
+      margin-bottom: 16px;
+      font-size: 28px;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+      font-weight: 400;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Form and Fields */
+    .field {
+      margin-bottom: 28px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(79, 70, 229, 0.2);
+      color: #a5b4fc;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 10px;
+      border: 1px solid rgba(79, 70, 229, 0.3);
+    }
+
+    /* 3D Drag and Drop Zone */
+    .upload-zone {
+      position: relative;
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 30px 20px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--secondary);
+      background: rgba(6, 182, 212, 0.05);
+      transform: translateY(-2px) translateZ(10px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      font-size: 32px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .upload-zone:hover .upload-icon {
+      transform: scale(1.15) translateY(-2px);
+    }
+
+    .upload-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: #e5e7eb;
+      margin-bottom: 4px;
+    }
+
+    .upload-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* File Preview Badge */
+    .file-badge {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .file-icon {
+      color: var(--secondary);
+      font-size: 16px;
+    }
+
+    .file-name {
+      color: #fff;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 300px;
+    }
+
+    .file-size {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .file-status {
+      color: #10b981;
+      font-weight: 600;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Premium Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px var(--primary-glow);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.6s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px var(--primary-glow),
+        0 0 20px rgba(6, 182, 212, 0.4);
+    }
+
+    .submit-btn:hover::before {
+      left: 100%;
+    }
+
+    .submit-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 5px 15px var(--primary-glow);
+    }
+
+    /* Flash Alert Messages */
+    .flash-container {
+      margin-bottom: 24px;
+    }
+
+    .flash {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* 3D Animated Loader Overlay */
+    .loader-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 7, 12, 0.99);
+      backdrop-filter: blur(15px);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease;
+    }
+
+    /* 3D Rotating Cube Loader */
+    .cube-wrapper {
+      perspective: 800px;
+      width: 100px;
+      height: 100px;
+      margin-bottom: 30px;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotateCube 4s infinite linear;
+    }
+
+    .cube-face {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border: 2px solid var(--secondary);
+      background: rgba(6, 182, 212, 0.05);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.3) inset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .face-front {
+      transform: rotateY(0deg) translateZ(40px);
+    }
+
+    .face-back {
+      transform: rotateY(180deg) translateZ(40px);
+    }
+
+    .face-right {
+      transform: rotateY(90deg) translateZ(40px);
+    }
+
+    .face-left {
+      transform: rotateY(-90deg) translateZ(40px);
+    }
+
+    .face-top {
+      transform: rotateX(90deg) translateZ(40px);
+    }
+
+    .face-bottom {
+      transform: rotateX(-90deg) translateZ(40px);
+    }
+
+    @keyframes rotateCube {
+      0% {
+        transform: rotateX(0deg) rotateY(0deg);
+      }
+
+      100% {
+        transform: rotateX(360deg) rotateY(360deg);
+      }
+    }
+
+    .loader-text {
+      font-size: 20px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .loader-subtext {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Animations */
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.6;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-5px);
+      }
+
+      75% {
+        transform: translateX(5px);
+      }
+    }
+
+    /* Adaptabilidad Móvil */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+
+      .glass-card {
+        padding: 25px 20px;
+        border-radius: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .subtitle {
+        font-size: 13.5px;
+      }
+
+      .upload-zone {
+        padding: 30px 15px;
+      }
+
+      .upload-icon {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating spheres -->
+  <div class="bg-spheres">
+    <div class="sphere sphere-1"></div>
+    <div class="sphere sphere-2"></div>
+    <div class="sphere sphere-3"></div>
+  </div>
+
+  <div class="container">
+    <div class="glass-card">
+      <header>
+        <div class="logo-container">
+          <i class="fa-solid fa-file-invoice"></i>
+        </div>
+        <h1>Generador de Actas</h1>
+        <p class="subtitle">Sube tu plantilla y tu transcripción. La inteligencia artificial completará toda la
+          información conservando el diseño original intacto.</p>
+      </header>
+
+      <!-- Alert notifications -->
+      {% with messages = get_flashed_messages() %}
+      {% if messages %}
+      <div class="flash-container">
+        {% for m in messages %}
+        <div class="flash">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>{{ m }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+
+      <form action="/generar" method="post" enctype="multipart/form-data" id="generatorForm">
+        <!-- Step 1: Base Template -->
+        <div class="field">
+          <div class="field-label">
+            <span class="step-number">1</span>
+            <span>Plantilla de Acta (.docx)</span>
+          </div>
+          <div class="upload-zone" id="zone-base">
+            <i class="fa-solid fa-file-word upload-icon"></i>
+            <div class="upload-text">Arrastra o selecciona el archivo BASE</div>
+            <div class="upload-hint">Formatos aceptados: .docx</div>
+            <input type="file" name="base_file" accept=".docx" required id="input-base">
+          </div>
+          <div class="file-badge" id="badge-base">
+            <div class="file-info">
+              <i class="fa-solid fa-file-word file-icon"></i>
+              <div>
+                <span class="file-name" id="name-base"></span>
+                <span class="file-size" id="size-base"></span>
+              </div>
+            </div>
+            <div class="file-status">
+              <i class="fa-solid fa-circle-check"></i> Listo
+            </div>
+            <button type="button" class="remove-btn" onclick="removeFile('input-base', 'zone-base', 'badge-base')"
+              title="Quitar archivo"
+              style="background: none; border: none; color: #f43f5e; cursor: pointer; padding: 8px; margin-left: auto;">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Source Document -->
+        <div class="field">
+          <div class="field-label">
+            <span class="step-number">2</span>
+            <span>Archivo Fuente (Transcripción o notas)</span>
+          </div>
+          <div class="upload-zone" id="zone-source">
+            <i class="fa-solid fa-file-audio upload-icon"></i>
+            <div class="upload-text">Arrastra o selecciona el archivo FUENTE</div>
+            <div class="upload-hint">Formatos aceptados: .docx, .txt, .md</div>
+            <input type="file" name="source_file" accept=".docx,.txt,.md" required id="input-source">
+          </div>
+          <div class="file-badge" id="badge-source">
+            <div class="file-info">
+              <i class="fa-solid fa-file-lines file-icon"></i>
+              <div>
+                <span class="file-name" id="name-source"></span>
+                <span class="file-size" id="size-source"></span>
+              </div>
+            </div>
+            <div class="file-status">
+              <i class="fa-solid fa-circle-check"></i> Listo
+            </div>
+            <button type="button" class="remove-btn" onclick="removeFile('input-source', 'zone-source', 'badge-source')"
+              title="Quitar archivo"
+              style="background: none; border: none; color: #f43f5e; cursor: pointer; padding: 8px; margin-left: auto;">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Elaborado por -->
+        <div class="field">
+          <div class="field-label">
+            <span class="step-number">3</span>
+            <span>Elaborado por</span>
+          </div>
+          <input type="text" name="elaborado_por" id="input-elaborado" placeholder="Ej: William Gastelu" style="
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: #f3f4f6;
+            font-size: 14px;
+            font-family: 'Outfit', sans-serif;
+            outline: none;
+            transition: all 0.25s ease;
+            box-sizing: border-box;
+          " onfocus="this.style.borderColor='var(--secondary)'; this.style.boxShadow='0 0 15px rgba(6, 182, 212, 0.15)'"
+            onblur="this.style.borderColor='rgba(255, 255, 255, 0.12)'; this.style.boxShadow='none'">
+          <div class="upload-hint" style="margin-top: 6px;">Nombre de la persona que elabora el acta. Se colocará
+            directamente en el documento.</div>
+        </div>
+
+        <!-- Action Button -->
+        <button type="submit" class="submit-btn">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Generar Acta Completada</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Loading Animation Overlay -->
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="cube-wrapper">
+      <div class="cube">
+        <div class="cube-face face-front">
+          <i class="fa-solid fa-brain" style="color: var(--secondary); font-size: 24px;"></i>
+        </div>
+        <div class="cube-face face-back">
+          <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--secondary); font-size: 24px;"></i>
+        </div>
+        <div class="cube-face face-right">
+          <i class="fa-solid fa-file-word" style="color: var(--secondary); font-size: 24px;"></i>
+        </div>
+        <div class="cube-face face-left">
+          <i class="fa-solid fa-microchip" style="color: var(--secondary); font-size: 24px;"></i>
+        </div>
+        <div class="cube-face face-top">
+          <i class="fa-solid fa-network-wired" style="color: var(--secondary); font-size: 24px;"></i>
+        </div>
+        <div class="cube-face face-bottom">
+          <i class="fa-solid fa-arrows-spin" style="color: var(--secondary); font-size: 24px;"></i>
+        </div>
+      </div>
+    </div>
+    <div class="loader-text">Analizando y Redactando Acta</div>
+    <div class="loader-subtext">wildev está procesando la transcripción, por favor espera...</div>
+  </div>
+
+  <script>
+    function removeFile(inputId, zoneId, badgeId) {
+      document.getElementById(inputId).value = '';
+      document.getElementById(badgeId).style.display = 'none';
+      document.getElementById(zoneId).style.display = 'block';
+    }
+
+    // File inputs selection and handling
+    const setupUploadPreview = (inputId, zoneId, badgeId, nameId, sizeId) => {
+      const input = document.getElementById(inputId);
+      const zone = document.getElementById(zoneId);
+      const badge = document.getElementById(badgeId);
+      const nameSpan = document.getElementById(nameId);
+      const sizeSpan = document.getElementById(sizeId);
+
+      input.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          nameSpan.textContent = file.name;
+          const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+          sizeSpan.textContent = ` (${sizeMB} MB)`;
+
+          zone.style.display = 'none';
+          badge.style.display = 'flex';
+        }
+      });
+
+      // Highlight effects
+      ['dragenter', 'dragover'].forEach(eventName => {
+        zone.addEventListener(eventName, () => zone.style.borderColor = 'var(--secondary)', false);
+      });
+      ['dragleave', 'drop'].forEach(eventName => {
+        zone.addEventListener(eventName, () => zone.style.borderColor = 'rgba(255, 255, 255, 0.15)', false);
+      });
+    };
+
+    setupUploadPreview('input-base', 'zone-base', 'badge-base', 'name-base', 'size-base');
+    setupUploadPreview('input-source', 'zone-source', 'badge-source', 'name-source', 'size-source');
+
+    // Show loading overlay on form submit
+    const form = document.getElementById('generatorForm');
+    const loader = document.getElementById('loaderOverlay');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loader.style.display = 'flex';
+      setTimeout(() => {
+        loader.style.opacity = '1';
+      }, 50);
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (response.ok) {
+          let filename = "Acta_Generada.docx";
+          const disposition = response.headers.get('Content-Disposition');
+          if (disposition && disposition.includes('filename=')) {
+            const filenameMatch = disposition.match(/filename="?([^"]+)"?/);
+            if (filenameMatch && filenameMatch.length === 2) {
+              filename = filenameMatch[1];
+            }
+          }
+
+          const blob = await response.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.style.display = 'none';
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          window.URL.revokeObjectURL(url);
+          a.remove();
+
+          // Reset UI
+          form.reset();
+          removeFile('input-base', 'zone-base', 'badge-base');
+          removeFile('input-source', 'zone-source', 'badge-source');
+        } else {
+          alert("Hubo un error al generar el acta. Por favor, revisa la consola del servidor.");
+        }
+      } catch (err) {
+        alert("Error de conexión: " + err.message);
+      } finally {
+        loader.style.opacity = '0';
+        setTimeout(() => {
+          loader.style.display = 'none';
+        }, 300);
+      }
+    });
+
+  </script>
+</body>
+
+</html>

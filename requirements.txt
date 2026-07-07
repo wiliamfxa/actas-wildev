@@ -1,0 +1,5 @@
+flask>=3.0
+python-docx>=1.1
+google-genai>=0.1.1
+openpyxl>=3.0.0
+gunicorn>=20.1.0
