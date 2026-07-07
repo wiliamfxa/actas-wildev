@@ -731,6 +731,12 @@
         });
 
         if (response.ok) {
+          const contentType = response.headers.get('Content-Type') || '';
+          if (contentType.includes('text/html')) {
+            // Se recibió HTML (redirección por error en el servidor)
+            window.location.reload();
+            return;
+          }
           let filename = "Acta_Generada.docx";
           const disposition = response.headers.get('Content-Disposition');
           if (disposition && disposition.includes('filename=')) {
